@@ -47,145 +47,282 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom CSS untuk tampilan SaaS Light Dashboard
+# Custom CSS: Vibrant Royal Blue SaaS Dashboard
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .stApp {
-        background-color: #F8FAFC;
+        background-color: #F1F5F9;
     }
 
     .block-container {
-        padding-top: 1.75rem;
+        padding-top: 1.5rem;
         padding-bottom: 2.5rem;
-        max-width: 1320px;
+        max-width: 1340px;
     }
 
-    /* Sidebar styling */
+    /* Sidebar Styling */
     section[data-testid="stSidebar"] {
         background-color: #FFFFFF;
-        border-right: 1px solid #E2E8F0;
+        border-right: 1px solid #DBEAFE;
     }
 
     section[data-testid="stSidebar"] .block-container {
-        padding-top: 1.5rem;
+        padding-top: 1.4rem;
     }
 
-    /* Card containers */
+    /* Transform Sidebar Radio into SaaS Blue Nav Pills */
+    section[data-testid="stSidebar"] div[role="radiogroup"] {
+        gap: 6px;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+        background-color: transparent;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 0;
+        border: 1px solid transparent;
+        transition: all 0.15s ease;
+        cursor: pointer;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+        background-color: #EFF6FF;
+        border-color: #BFDBFE;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label p {
+        color: #334155 !important;
+        font-weight: 500 !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* Hide default radio circle inside sidebar nav */
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
+        display: none;
+    }
+
+    /* Card Containers */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF;
         border: 1px solid #E2E8F0 !important;
-        border-radius: 12px !important;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        border-top: 3px solid #2563EB !important;
+        border-radius: 14px !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    /* Primary button styling */
+    /* Primary Button Styling */
     .stButton > button[kind="primary"],
     div[data-testid="stFormSubmitButton"] > button {
-        background-color: #2563EB;
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
         color: #FFFFFF;
         border: none;
-        border-radius: 8px;
+        border-radius: 10px;
         font-weight: 600;
-        padding: 0.55rem 1.2rem;
+        padding: 0.6rem 1.25rem;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
         transition: all 0.15s ease;
     }
 
     .stButton > button[kind="primary"]:hover,
     div[data-testid="stFormSubmitButton"] > button:hover {
-        background-color: #1D4ED8;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+        background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32);
+        transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+        background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 55%, #EFF6FF 100%);
+        border: 1px solid #BFDBFE;
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #2563EB;
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 4px 11px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+    }
+
+    .hero-title {
+        margin: 0;
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+        margin: 4px 0 0 0;
+        font-size: 0.9rem;
+        color: #334155;
+    }
+
+    .hero-stat-box {
+        background: #FFFFFF;
+        border: 1px solid #BFDBFE;
+        border-radius: 12px;
+        padding: 12px 18px;
+        min-width: 220px;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
     }
 
     /* KPI Card HTML */
     .kpi-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
+        border-left: 4px solid #2563EB;
         border-radius: 12px;
         padding: 16px 18px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
     }
-    .kpi-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #64748B;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+
+    .kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         margin-bottom: 6px;
     }
+
+    .kpi-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .kpi-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #EFF6FF;
+        color: #2563EB;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+    }
+
     .kpi-value {
         font-size: 1.65rem;
-        font-weight: 700;
+        font-weight: 800;
         color: #0F172A;
         line-height: 1.2;
         margin-bottom: 8px;
     }
+
     .badge-blue {
         display: inline-block;
-        background: #EFF6FF;
+        background: #DBEAFE;
         color: #1D4ED8;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 600;
-        padding: 2px 9px;
+        padding: 3px 10px;
         border-radius: 999px;
     }
+
     .badge-green {
         display: inline-block;
-        background: #ECFDF5;
-        color: #047857;
-        font-size: 0.74rem;
+        background: #DCFCE7;
+        color: #15803D;
+        font-size: 0.73rem;
         font-weight: 600;
-        padding: 2px 9px;
+        padding: 3px 10px;
         border-radius: 999px;
     }
+
     .badge-amber {
         display: inline-block;
-        background: #FFFBEB;
+        background: #FEF3C7;
         color: #B45309;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 600;
-        padding: 2px 9px;
+        padding: 3px 10px;
         border-radius: 999px;
+    }
+
+    /* Section Header Bar inside Form */
+    .form-sec-bar {
+        background: #EFF6FF;
+        border-left: 3px solid #2563EB;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #1E3A8A;
+        margin-top: 8px;
+        margin-bottom: 10px;
     }
 
     /* Status Alert Banners */
     .status-pass {
-        background-color: #ECFDF5;
-        border: 1px solid #A7F3D0;
-        border-left: 4px solid #10B981;
+        background-color: #EFF6FF;
+        border: 1px solid #93C5FD;
+        border-left: 5px solid #2563EB;
         border-radius: 10px;
         padding: 14px 16px;
-        color: #065F46;
+        color: #1E3A8A;
     }
+
     .status-risk {
         background-color: #FEF2F2;
         border: 1px solid #FECACA;
-        border-left: 4px solid #EF4444;
+        border-left: 5px solid #EF4444;
         border-radius: 10px;
         padding: 14px 16px;
         color: #991B1B;
     }
 
-    /* Mini telemetry boxes */
+    /* Mini Telemetry Boxes */
     .tele-box {
         background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
-        padding: 10px 12px;
+        border: 1px solid #DBEAFE;
+        border-radius: 10px;
+        padding: 10px 14px;
     }
+
     .tele-title {
         font-size: 0.74rem;
-        color: #64748B;
-        font-weight: 500;
+        color: #2563EB;
+        font-weight: 600;
     }
+
     .tele-val {
-        font-size: 1.05rem;
+        font-size: 1.08rem;
         color: #0F172A;
         font-weight: 700;
         margin-top: 2px;
@@ -232,31 +369,32 @@ def rapikan_input(df: pd.DataFrame, fitur_wajib: list[str]) -> pd.DataFrame:
 
 
 def buat_gauge_risiko(prob: float, threshold: float) -> go.Figure:
-    bar_color = "#EF4444" if prob >= threshold else "#10B981"
+    bar_color = "#EF4444" if prob >= threshold else "#2563EB"
     fig = go.Figure(
         go.Indicator(
             mode="gauge+number",
             value=prob * 100,
-            number={"suffix": "%", "font": {"size": 34, "color": "#0F172A", "family": "Inter"}},
+            number={"suffix": "%", "font": {"size": 36, "color": "#0F172A", "family": "Inter"}},
             gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#94A3B8"},
-                "bar": {"color": bar_color, "thickness": 0.28},
-                "bgcolor": "#F1F5F9",
-                "borderwidth": 0,
+                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#64748B"},
+                "bar": {"color": bar_color, "thickness": 0.32},
+                "bgcolor": "#EFF6FF",
+                "borderwidth": 1,
+                "bordercolor": "#DBEAFE",
                 "steps": [
-                    {"range": [0, threshold * 100], "color": "#ECFDF5"},
-                    {"range": [threshold * 100, 100], "color": "#FEF2F2"},
+                    {"range": [0, threshold * 100], "color": "#DBEAFE"},
+                    {"range": [threshold * 100, 100], "color": "#FEE2E2"},
                 ],
                 "threshold": {
-                    "line": {"color": "#1E293B", "width": 3},
-                    "thickness": 0.8,
+                    "line": {"color": "#1E3A8A", "width": 3},
+                    "thickness": 0.85,
                     "value": threshold * 100,
                 },
             },
         )
     )
     fig.update_layout(
-        height=210,
+        height=215,
         margin=dict(l=20, r=20, t=20, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         font={"family": "Inter"},
@@ -293,14 +431,16 @@ SHIFT_MAP = {
 with st.sidebar:
     st.markdown(
         """
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-            <div style="background:#2563EB; color:white; width:34px; height:34px; border-radius:9px;
-                        display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px;">
+        <div style="display:flex; align-items:center; gap:11px; margin-bottom:8px;">
+            <div style="background:linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color:white;
+                        width:38px; height:38px; border-radius:10px; display:flex; align-items:center;
+                        justify-content:center; font-weight:800; font-size:16px;
+                        box-shadow: 0 4px 10px rgba(37,99,235,0.28);">
                 MG
             </div>
             <div>
-                <div style="font-weight:700; font-size:1.05rem; color:#0F172A; line-height:1.1;">MoldGuard QC</div>
-                <div style="font-size:0.75rem; color:#64748B;">Manufacturing Intelligence</div>
+                <div style="font-weight:800; font-size:1.08rem; color:#0F172A; line-height:1.1;">MoldGuard QC</div>
+                <div style="font-size:0.74rem; color:#2563EB; font-weight:600;">Manufacturing AI Suite</div>
             </div>
         </div>
         """,
@@ -308,16 +448,23 @@ with st.sidebar:
     )
     st.divider()
 
+    st.markdown(
+        '<div style="font-size:0.72rem; font-weight:700; color:#64748B; letter-spacing:0.06em; margin-bottom:6px;">WORKSPACE</div>',
+        unsafe_allow_html=True,
+    )
     menu = st.radio(
         "WORKSPACE",
         ["Single Cycle Inspection", "Batch Production Audit", "Model & Cost Architecture"],
-        label_visibility="visible",
+        label_visibility="collapsed",
     )
 
     st.divider()
 
-    st.markdown("**Quick Test Presets**")
-    st.caption("Load sample machine parameters to test model behavior:")
+    st.markdown(
+        '<div style="font-size:0.72rem; font-weight:700; color:#64748B; letter-spacing:0.06em; margin-bottom:4px;">QUICK TEST PRESETS</div>',
+        unsafe_allow_html=True,
+    )
+    st.caption("Load sample machine parameters:")
     preset_choice = st.selectbox(
         "Preset",
         ["Standard Normal Cycle", "High-Risk Anomaly Cycle"],
@@ -327,41 +474,58 @@ with st.sidebar:
     st.divider()
     st.markdown(
         f"""
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:12px; font-size:0.78rem;">
-            <div style="display:flex; align-items:center; gap:6px; font-weight:600; color:#0F172A; margin-bottom:4px;">
-                <span style="width:8px; height:8px; background:#10B981; border-radius:50%; display:inline-block;"></span>
-                Model v{VERSI_MODEL} Active
+        <div style="background:linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border:1px solid #BFDBFE;
+                    border-radius:12px; padding:12px 14px; font-size:0.78rem;">
+            <div style="display:flex; align-items:center; gap:6px; font-weight:700; color:#1E3A8A; margin-bottom:4px;">
+                <span style="width:8px; height:8px; background:#2563EB; border-radius:50%; display:inline-block;"></span>
+                Model v{VERSI_MODEL} Online
             </div>
-            <div style="color:#64748B; line-height:1.45;">
-                Threshold: <b>{THRESHOLD:.2f}</b> (20:1 FN/FP cost)<br>
-                Built by <b>Kenji A. Darelly & Yasmin T. Nizarini</b>
+            <div style="color:#475569; line-height:1.45;">
+                Threshold: <b style="color:#1D4ED8;">{THRESHOLD:.2f}</b> (20:1 FN/FP cost)<br>
+                By <b>Kenji A. Darelly & Yasmin T. Nizarini</b>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-# --- HEADER & KPI CARDS ---
+# --- HERO BANNER ---
 st.markdown(
-    """
-    <div style="margin-bottom: 14px;">
-        <h2 style="margin:0; font-size:1.65rem; font-weight:700; color:#0F172A;">
-            Injection Molding Quality Control
-        </h2>
-        <p style="margin:4px 0 0 0; font-size:0.92rem; color:#64748B;">
-            Real-time defect probability scoring and cost-optimized QC prioritization for molding lines.
-        </p>
+    f"""
+    <div class="hero-banner">
+        <div>
+            <div class="hero-pill">● Real-Time Quality Intelligence</div>
+            <h1 class="hero-title">Injection Molding Quality Control</h1>
+            <p class="hero-sub">
+                Predictive defect scoring and cost-optimized QC prioritization for automated molding lines.
+            </p>
+        </div>
+        <div class="hero-stat-box">
+            <div style="font-size:0.72rem; font-weight:700; color:#2563EB; text-transform:uppercase; letter-spacing:0.05em;">
+                Active Production Line
+            </div>
+            <div style="font-size:1.15rem; font-weight:800; color:#0F172A; margin-top:2px;">
+                4 Molding Units · 25k Records
+            </div>
+            <div style="font-size:0.76rem; color:#475569; margin-top:2px;">
+                FN Loss Rp 500k vs FP Check Rp 25k
+            </div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
+# --- KPI CARDS ---
 k1, k2, k3, k4 = st.columns(4)
 with k1:
     st.markdown(
         f"""
         <div class="kpi-card">
-            <div class="kpi-label">Selected Algorithm</div>
+            <div class="kpi-top">
+                <div class="kpi-label">Selected Algorithm</div>
+                <div class="kpi-icon">⚡</div>
+            </div>
             <div class="kpi-value">{metadata['algoritma']}</div>
             <span class="badge-blue">Production Pipeline</span>
         </div>
@@ -372,9 +536,12 @@ with k2:
     st.markdown(
         f"""
         <div class="kpi-card">
-            <div class="kpi-label">Test PR-AUC</div>
+            <div class="kpi-top">
+                <div class="kpi-label">Test PR-AUC</div>
+                <div class="kpi-icon">📈</div>
+            </div>
             <div class="kpi-value">{metadata['metrik_test']['pr_auc']:.4f}</div>
-            <span class="badge-green">Imbalanced Precision-Recall</span>
+            <span class="badge-blue">Precision-Recall Score</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -383,7 +550,10 @@ with k3:
     st.markdown(
         f"""
         <div class="kpi-card">
-            <div class="kpi-label">Defect Recall (Test)</div>
+            <div class="kpi-top">
+                <div class="kpi-label">Defect Recall (Test)</div>
+                <div class="kpi-icon">🎯</div>
+            </div>
             <div class="kpi-value">{metadata['metrik_test']['recall']:.2%}</div>
             <span class="badge-green">High Defect Capture</span>
         </div>
@@ -394,9 +564,12 @@ with k4:
     st.markdown(
         f"""
         <div class="kpi-card">
-            <div class="kpi-label">Decision Threshold</div>
+            <div class="kpi-top">
+                <div class="kpi-label">Decision Threshold</div>
+                <div class="kpi-icon">⚖️</div>
+            </div>
             <div class="kpi-value">{THRESHOLD:.2f}</div>
-            <span class="badge-amber">20:1 FN vs FP Cost Ratio</span>
+            <span class="badge-amber">20:1 Cost-Optimized</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -429,7 +602,7 @@ if menu == "Single Cycle Inspection":
             st.caption("Configure molding cycle telemetry to evaluate product defect risk.")
 
             with st.form("form_prediksi"):
-                st.markdown("**1. Line & Material Setup**")
+                st.markdown('<div class="form-sec-bar">1 · Line & Material Setup</div>', unsafe_allow_html=True)
                 c1, c2, c3 = st.columns(3)
                 with c1:
                     mesin = st.selectbox("Machine Unit", ["IM-01", "IM-02", "IM-03", "IM-04"], index=defaults["mesin_idx"])
@@ -438,7 +611,7 @@ if menu == "Single Cycle Inspection":
                 with c3:
                     bahan = st.selectbox("Polymer Resin", ["ABS", "PP"], index=defaults["bahan_idx"])
 
-                st.markdown("**2. Thermal & Moisture Profile**")
+                st.markdown('<div class="form-sec-bar">2 · Thermal & Moisture Profile</div>', unsafe_allow_html=True)
                 t1, t2, t3 = st.columns(3)
                 with t1:
                     suhu_leleh = st.number_input("Melt Temp (°C)", min_value=100.0, max_value=400.0, value=defaults["suhu_leleh"], step=1.0)
@@ -447,7 +620,7 @@ if menu == "Single Cycle Inspection":
                 with t3:
                     kelembaban_bahan = st.number_input("Resin Moisture (%)", min_value=0.0, max_value=5.0, value=defaults["kelembaban"], step=0.01, format="%.3f")
 
-                st.markdown("**3. Injection Pressure & Cycle Timing**")
+                st.markdown('<div class="form-sec-bar">3 · Injection Pressure & Cycle Timing</div>', unsafe_allow_html=True)
                 p1, p2 = st.columns(2)
                 with p1:
                     tekanan_injeksi = st.number_input("Injection Pressure (bar)", min_value=100.0, max_value=2500.0, value=defaults["tekanan"], step=10.0)
@@ -459,7 +632,6 @@ if menu == "Single Cycle Inspection":
                 st.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
                 st.form_submit_button("Run Quality Inspection", use_container_width=True)
 
-    # Hitung prediksi langsung berdasarkan nilai form saat ini
     data_input = pd.DataFrame(
         [
             {
@@ -508,7 +680,7 @@ if menu == "Single Cycle Inspection":
                     f"""
                     <div class="status-pass">
                         <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-                            ✅ PASS · WITHIN NORMAL OPERATING BOUNDS
+                            🛡️ CLEARED · WITHIN NORMAL OPERATING BOUNDS
                         </div>
                         <div style="font-size:0.84rem; line-height:1.45;">
                             Predicted probability (<b>{prob:.2%}</b>) is safely below the <b>{THRESHOLD:.0%}</b> threshold.
@@ -642,7 +814,7 @@ elif menu == "Model & Cost Architecture":
             fig_bar.update_layout(
                 height=290,
                 margin=dict(l=10, r=45, t=10, b=10),
-                xaxis=dict(range=[0, 0.75], gridcolor="#F1F5F9"),
+                xaxis=dict(range=[0, 0.75], gridcolor="#EFF6FF"),
                 yaxis=dict(autorange="reversed"),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
